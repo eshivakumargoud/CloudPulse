@@ -1,0 +1,13 @@
+groups:
+  - name: service_health
+    rules:
+      - alert: ServiceDown
+        expr: cloudpulse_service_up == 0
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: Monitored service is unhealthy
+      - alert: MonitorDown
+        expr: up{job="cloudpulse"} == 0
+        for: 15s
